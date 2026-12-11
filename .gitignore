@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+reports/
+users.json
+careercast.db
+mlflow.db
+mlruns/
+.pytest_cache/
+*.egg-info/
+venv/

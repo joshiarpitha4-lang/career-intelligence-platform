@@ -1,0 +1,24 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+        args: ["--maxkb=2000"]
+  - repo: local
+    hooks:
+      - id: data-quality
+        name: data and skill list quality check
+        entry: python -m careercast.data_check
+        language: system
+        pass_filenames: false
+        files: ^careercast/(taxonomy|data)\.py$
+      - id: accuracy-gate
+        name: model accuracy gate (macro F1 >= 0.78)
+        entry: python -m careercast.ci_gate
+        language: system
+        pass_filenames: false
+        files: ^careercast/.*\.py$
+        stages: [pre-push]
