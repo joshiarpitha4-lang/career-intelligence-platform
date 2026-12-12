@@ -1,4 +1,4 @@
-"""Baseline Logistic Regression + initial prediction report."""
+﻿"""Baseline Logistic Regression + initial prediction report."""
 import joblib
 import numpy as np
 from sklearn.linear_model import LogisticRegression
@@ -10,6 +10,7 @@ from .data import make_dataset, featurize
 def main():
     df = make_dataset()
     X, y = featurize(df), df["career"].values
+    y = y.astype(str).to_numpy()
     Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
     clf = LogisticRegression(max_iter=2000, C=1.0).fit(Xtr, ytr)
     proba = clf.predict_proba(Xte)
