@@ -25,6 +25,20 @@ MODEL = Path("reports/baseline_lr.joblib")
 BEST = Path("reports/best_model.joblib")
 COMPARE = Path("reports/model_comparison.md")
 
+@st.cache_resource(show_spinner="Setting up the models (first start only, about 1 to 2 minutes)...")
+def ensure_models():
+    if BEST.exists() and MODEL.exists() and REPORT.exists() and COMPARE.exists():
+        return True
+    Path("reports").mkdir(exist_ok=True)
+    from careercast import train_baseline, tune_models
+    train_baseline.main()
+    tune_models.main()
+    return True
+
+
+ensure_models()
+
+
 st.session_state.setdefault("user", None)
 st.session_state.setdefault("history", [])
 
