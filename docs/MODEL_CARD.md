@@ -50,4 +50,4 @@ recommend(["Python", "SQL", "Machine Learning"], "Master's", 3, k=5)
 ```
 
 ## Author and license
-Add your name, course and license here before publishing.
+Arpitha Joshi.
